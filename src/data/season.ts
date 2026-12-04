@@ -27,3 +27,9 @@ export const siteSeason: {
     href: '/events',
   },
 };
+
+/** SEAM mentor applications: Home shows a popup until the end of Sun, Jan. 31, 2027 (Pacific). */
+export const seamMentorRecruiting = {
+  closesAt: new Date('2027-02-01T08:00:00Z'),
+  dismissKey: 'seam_mentor_dismissed_2027',
+};

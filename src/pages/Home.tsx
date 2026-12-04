@@ -15,9 +15,10 @@ import { Link as RouterLink, useLocation } from 'react-router-dom';
 import { Instagram } from '@mui/icons-material';
 import MailingListModal from '../components/MailingListModal';
 import LeadInviteModal from '../components/home/LeadInviteModal';
+import SeamRecruitModal from '../components/home/SeamRecruitModal';
 import Footer from '../components/Footer';
 import { programs } from '../data/programs';
-import { siteSeason } from '../data/season';
+import { seamMentorRecruiting, siteSeason } from '../data/season';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { colors } from '../theme/colors';
 import { pinkPaper } from '../theme/textures';
@@ -131,6 +132,7 @@ const Home = () => {
   usePageTitle();
   const [mailingListOpen, setMailingListOpen] = useState(false);
   const [leadInviteOpen, setLeadInviteOpen] = useState(false);
+  const [seamRecruitOpen, setSeamRecruitOpen] = useState(false);
   const [pairIndex, setPairIndex] = useState(0);
   const { mode, nextEvent } = siteSeason;
   const location = useLocation();
@@ -142,15 +144,34 @@ const Home = () => {
   }, [location]);
 
   useEffect(() => {
-    if (mode !== 'recruitment') return;
-    try {
-      if (localStorage.getItem('lead_invite_dismissed_fall_2026') === '1') return;
-    } catch {
-      // Continue showing the modal if localStorage is unavailable.
+    const dismissed = (key: string) => {
+      try {
+        return localStorage.getItem(key) === '1';
+      } catch {
+        // Continue showing the modal if localStorage is unavailable.
+        return false;
+      }
+    };
+    // Show at most one popup per visit; SEAM mentor recruiting takes priority.
+    let open: (() => void) | null = null;
+    if (Date.now() < seamMentorRecruiting.closesAt.getTime() && !dismissed(seamMentorRecruiting.dismissKey)) {
+      open = () => setSeamRecruitOpen(true);
+    } else if (mode === 'recruitment' && !dismissed('lead_invite_dismissed_fall_2026')) {
+      open = () => setLeadInviteOpen(true);
     }
-    const id = window.setTimeout(() => setLeadInviteOpen(true), 1200);
+    if (!open) return;
+    const id = window.setTimeout(open, 1200);
     return () => window.clearTimeout(id);
   }, [mode]);
+
+  const handleSeamRecruitClose = () => {
+    try {
+      localStorage.setItem(seamMentorRecruiting.dismissKey, '1');
+    } catch {
+      // Continue closing if localStorage is unavailable.
+    }
+    setSeamRecruitOpen(false);
+  };
 
   const handleLeadInviteClose = () => {
     try {
@@ -520,6 +541,7 @@ const Home = () => {
       <Footer />
       <MailingListModal open={mailingListOpen} onClose={() => setMailingListOpen(false)} />
       <LeadInviteModal open={leadInviteOpen} onClose={handleLeadInviteClose} />
+      <SeamRecruitModal open={seamRecruitOpen} onClose={handleSeamRecruitClose} />
     </Box>
   );
 };
