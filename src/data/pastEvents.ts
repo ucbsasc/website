@@ -20,6 +20,17 @@ export const pastEvents: SchoolYear[] = [
     label: 'Fall 2026',
     events: [
       {
+        title: 'SEAsgiving',
+        date: 'Wed, Nov. 18, 2026 · 6–9 PM',
+        location: 'CKC Warring, Wilkinson Room',
+        summary:
+          'Free dinner and a social mixer at Clark Kerr. We also ran a can drive, where each can of food you brought got you raffle tickets.',
+        image: {
+          src: '/seasgiving26.webp',
+          alt: 'SEAsgiving flyer: last year’s group photo in front of a big SEAsgiving title. Wednesday, November 18, 6–9 PM, CKC Warring Wilkinson Room.',
+        },
+      },
+      {
         title: 'Crafts + Home Language Social',
         date: 'Tue, Nov. 3, 2026 · 6–8 PM',
         location: 'Dwinelle 88',

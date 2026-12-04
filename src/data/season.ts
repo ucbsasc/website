@@ -19,13 +19,8 @@ export const siteSeason: {
   /** Set when the next GM / public event is confirmed */
   nextEvent: NextEvent | null;
 } = {
-  mode: 'active',
-  nextEvent: {
-    title: 'SEAsgiving',
-    dateLabel: 'Wed, Nov. 18 · 6–9 PM',
-    location: 'CKC Warring, Wilkinson Room',
-    href: '/events',
-  },
+  mode: 'quiet',
+  nextEvent: null,
 };
 
 /** SEAM mentor applications: Home shows a popup until the end of Sun, Jan. 31, 2027 (Pacific). */
